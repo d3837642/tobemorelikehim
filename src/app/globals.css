@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fdf8f2;
+  --background-soft: #f5eef8;
+  --foreground: #3d3428;
+  --surface: rgba(255, 252, 247, 0.82);
+  --surface-solid: #fffcf7;
+  --muted: #8a7f72;
+  --border: rgba(201, 162, 39, 0.18);
+  --accent: #c9922a;
+  --accent-soft: #f3e4c3;
+  --accent-glow: rgba(232, 185, 74, 0.35);
+  --accent-foreground: #3d2e12;
+  --heaven: #e8dff5;
+  --heaven-deep: #d4c4eb;
+  --success: #5a8f6a;
+  --warning: #c9922a;
+  --danger: #c45c5c;
+  --shadow-soft: 0 18px 50px -28px rgba(120, 90, 40, 0.35);
+  --shadow-card: 0 10px 40px -24px rgba(90, 70, 120, 0.22);
+}
+
+.dark {
+  --background: #17151f;
+  --background-soft: #1f1a2e;
+  --foreground: #f5f0e8;
+  --surface: rgba(36, 33, 49, 0.78);
+  --surface-solid: #242131;
+  --muted: #b0a69a;
+  --border: rgba(232, 200, 114, 0.14);
+  --accent: #e8c872;
+  --accent-soft: #3d3528;
+  --accent-glow: rgba(232, 200, 114, 0.18);
+  --accent-foreground: #2a2210;
+  --heaven: #2a2440;
+  --heaven-deep: #342a52;
+  --success: #7ecf98;
+  --warning: #e8c872;
+  --danger: #f09595;
+  --shadow-soft: 0 18px 50px -28px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 10px 40px -24px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-soft: var(--background-soft);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-heaven: var(--heaven);
+  --color-heaven-deep: var(--heaven-deep);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Literata", ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  background: var(--background);
+  color: var(--foreground);
+  min-height: 100%;
+}
+
+body::before,
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+body::before {
+  background:
+    radial-gradient(ellipse 80% 55% at 15% -5%, var(--accent-glow), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 95% 5%, rgba(180, 160, 220, 0.28), transparent 50%),
+    radial-gradient(ellipse 60% 45% at 50% 100%, rgba(232, 185, 74, 0.12), transparent 55%),
+    linear-gradient(180deg, var(--background) 0%, var(--background-soft) 48%, var(--background) 100%);
+}
+
+body::after {
+  opacity: 0.45;
+  background-image: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.55) 0 1px, transparent 1px),
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px);
+  background-size: 28px 28px, 36px 36px;
+  mask-image: linear-gradient(180deg, black, transparent 85%);
+}
+
+.dark body::after {
+  opacity: 0.12;
+  background-image: radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.18) 0 1px, transparent 1px);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.heavenly-shell {
+  position: relative;
+}
+
+.glass-panel {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+}
+
+.bubble-card {
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface-solid) 92%, white),
+    color-mix(in srgb, var(--heaven) 35%, var(--surface-solid))
+  );
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.dark .bubble-card {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface-solid) 90%, black),
+    color-mix(in srgb, var(--heaven-deep) 40%, var(--surface-solid))
+  );
+}
+
+.bubble-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-glow {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 88%, white),
+    color-mix(in srgb, var(--accent) 72%, #d4a853)
+  );
+  box-shadow:
+    0 10px 28px -12px var(--accent-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.dark .btn-glow {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 92%, #fff),
+    color-mix(in srgb, var(--accent) 78%, #b8922f)
+  );
+}
+
+.nav-pill {
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-pill:hover {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--surface-solid) 70%, transparent);
+  color: var(--foreground);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 5vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero-lead {
+  max-width: 36rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.section-divider {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border) 18%,
+    color-mix(in srgb, var(--accent) 40%, var(--border)) 50%,
+    var(--border) 82%,
+    transparent
+  );
+}
+
+.journal-text {
+  max-width: none;
+  line-height: 1.85;
+  font-size: 1.0625rem;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.journal-feed {
+  display: flex;
+  flex-direction: column;
+}
+
+.journal-page {
+  min-height: calc(100svh - 8rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-block: 1.5rem 4rem;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 5rem;
+}
+
+.journal-page:not(:first-child) {
+  border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+
+.journal-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: 1.5rem;
+}
+
+.entry-ornament {
+  display: inline-block;
+  width: 3.5rem;
+  height: 0.35rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--accent), var(--heaven-deep));
+  opacity: 0.85;
+}
+
+.empty-state {
+  border: 1px dashed color-mix(in srgb, var(--accent) 28%, var(--border));
+  border-radius: 2rem;
+  background: color-mix(in srgb, var(--heaven) 28%, var(--surface-solid));
+  padding: 3rem 1.5rem;
+  text-align: center;
+}

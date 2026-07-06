@@ -1,0 +1,13 @@
+SITE_URL=http://localhost:8788
+SITE_NAME=To Be More Like Him
+SITE_DESCRIPTION=A personal journal of faith, reflection, and growth.
+ADMIN_PATH=change-me-to-a-secret-path
+ENABLE_ANALYTICS=true
+
+# Local development only. Generate your own values — never commit real secrets.
+# Set a username of your choice.
+ADMIN_USERNAME=your-admin-username
+# Generate a bcrypt hash: npm run auth:hash-password -- "your-password"
+ADMIN_PASSWORD_HASH="replace-with-your-own-bcrypt-hash"
+# Generate a random secret: openssl rand -hex 32
+SESSION_SECRET=replace-with-a-random-32-byte-hex-string

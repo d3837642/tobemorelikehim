@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="80" y1="40" x2="432" y2="472" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fdf8f2"/>
+      <stop offset="0.55" stop-color="#f0e6fb"/>
+      <stop offset="1" stop-color="#f7edd4"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="256" y1="160" x2="256" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6df9a"/>
+      <stop offset="1" stop-color="#c9922a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="256" cy="230" r="88" fill="url(#sun)"/>
+  <g stroke="#e8c872" stroke-width="10" stroke-linecap="round" opacity="0.75">
+    <path d="M256 98v36M256 326v36M146 230h36M330 230h36"/>
+  </g>
+</svg>

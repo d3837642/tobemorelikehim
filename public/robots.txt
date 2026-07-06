@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /scriptorium/
+Disallow: /api/scriptorium/
+
+Sitemap: /sitemap.xml

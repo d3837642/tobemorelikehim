@@ -1,0 +1,50 @@
+{
+  "name": "tobemorelikehim",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv",
+    "db:migrate:local": "wrangler d1 migrations apply tobemorelikehim-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply tobemorelikehim-db --remote",
+    "auth:hash-password": "node scripts/hash-password.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/literata": "^5.2.8",
+    "bcryptjs": "^3.0.3",
+    "date-fns": "^4.4.0",
+    "jose": "^6.2.3",
+    "marked": "^18.0.5",
+    "nanoid": "^5.1.16",
+    "next": "16.2.10",
+    "next-themes": "^0.4.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "sanitize-html": "^2.17.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "@opennextjs/cloudflare": "^1.20.1",
+    "@serwist/next": "^9.5.11",
+    "@tailwindcss/postcss": "^4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/sanitize-html": "^2.16.1",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "serwist": "^9.5.11",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "wrangler": "^4.107.0"
+  }
+}
