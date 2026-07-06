@@ -78,6 +78,14 @@ openssl rand -hex 32                                    # -> SESSION_SECRET
 npm run db:migrate:local
 ```
 
+### Seed sample content (optional)
+
+```bash
+npm run db:seed:local
+```
+
+This inserts one published journal entry so the public feed, search, and RSS are not empty on first run.
+
 ### Run the dev server
 
 ```bash
@@ -87,6 +95,16 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 **Admin area:** Visit `http://localhost:3000/{ADMIN_PATH}/login` and sign in with the credentials you set in `.dev.vars`.
+
+### Quick local smoke test
+
+With the dev server running:
+
+```bash
+npm run smoke:local
+```
+
+Set `SMOKE_ADMIN_USER` and `SMOKE_ADMIN_PASSWORD` if your `.dev.vars` credentials differ from the defaults used by the script (`admin` / `local-dev-password`).
 
 ### Preview with Cloudflare bindings
 
@@ -157,6 +175,9 @@ Passwords are stored as **bcrypt hashes** in environment secrets, never in D1 or
 | `npm run deploy` | Build + deploy to Cloudflare |
 | `npm run db:migrate:local` | Apply D1 migrations locally |
 | `npm run db:migrate:remote` | Apply D1 migrations to production |
+| `npm run db:seed:local` | Insert a sample published entry into local D1 |
+| `npm run dev:setup` | Install deps, migrate local D1, and seed sample content |
+| `npm run smoke:local` | Smoke-test key routes against a running dev server |
 | `npm run auth:hash-password` | Generate bcrypt hash for `ADMIN_PASSWORD_HASH` |
 
 ## License

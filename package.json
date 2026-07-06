@@ -13,6 +13,9 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv",
     "db:migrate:local": "wrangler d1 migrations apply tobemorelikehim-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply tobemorelikehim-db --remote",
+    "db:seed:local": "wrangler d1 execute tobemorelikehim-db --local --file scripts/seed-sample-entry.sql",
+    "dev:setup": "npm install && npm run db:migrate:local && npm run db:seed:local",
+    "smoke:local": "node scripts/smoke-local.mjs",
     "auth:hash-password": "node scripts/hash-password.mjs"
   },
   "dependencies": {
