@@ -1,10 +1,12 @@
-SITE_URL=http://localhost:8788
+# Use 3000 for `npm run dev`, 8788 for `npm run preview`
+SITE_URL=http://localhost:3000
 SITE_NAME=To Be More Like Him
 SITE_DESCRIPTION=A personal journal of faith, reflection, and growth.
 ADMIN_PATH=change-me-to-a-secret-path
 ENABLE_ANALYTICS=true
 
-# Local development only. Generate your own values — never commit real secrets.
+# Local development only — no Cloudflare account required.
+# Copy to .dev.vars and fill in your own values. Never commit .dev.vars.
 # Set a username of your choice.
 ADMIN_USERNAME=your-admin-username
 # Generate a bcrypt hash: npm run auth:hash-password -- "your-password"

@@ -1,4 +1,4 @@
-INSERT INTO entries (
+INSERT OR IGNORE INTO entries (
   id, slug, title, excerpt, content_md, status,
   cover_image_key, created_at, updated_at, published_at
 ) VALUES (
