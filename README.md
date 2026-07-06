@@ -99,6 +99,24 @@ Open [http://localhost:3000](http://localhost:3000).
 
 **Admin area:** Visit `http://localhost:3000/{ADMIN_PATH}/login` and sign in with the credentials you set in `.dev.vars`.
 
+### Test on your phone (same Wi-Fi)
+
+`localhost` only works on the computer running the dev server. On a phone, use your computer’s LAN IP instead.
+
+```bash
+npm run dev:mobile
+```
+
+This prints URLs like `http://192.168.1.42:3000` — open that on your phone (same Wi-Fi network). The project allows common private LAN ranges in dev so CSS/JS load correctly from a phone.
+
+If your network uses an unusual subnet, allow your computer’s IP when starting dev:
+
+```bash
+DEV_ALLOWED_ORIGINS=192.168.50.123 npm run dev:mobile
+```
+
+Then restart the dev server. You may also need to allow port 3000 through your computer’s firewall.
+
 ### Quick local smoke test
 
 With the dev server running:
