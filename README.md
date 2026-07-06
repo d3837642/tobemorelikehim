@@ -50,11 +50,14 @@ wrangler.toml               # Cloudflare bindings
 
 ## Local development
 
+You can run and test the full app on your machine **without a Cloudflare account** and **without deploying anything**. Local dev uses Wrangler’s embedded D1 database (stored under `.wrangler/` on your disk). Cloudflare setup is only needed when you are ready to go live — see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ### Prerequisites
 
 - Node.js 20+
 - npm
-- A [Cloudflare account](https://dash.cloudflare.com/sign-up) (free tier works)
+
+No Cloudflare account, domain, or API keys are required for local development.
 
 ### Setup
 
@@ -106,13 +109,15 @@ npm run smoke:local
 
 Set `SMOKE_ADMIN_USER` and `SMOKE_ADMIN_PASSWORD` if your `.dev.vars` credentials differ from the defaults used by the script (`admin` / `local-dev-password`).
 
-### Preview with Cloudflare bindings
+### Preview with Cloudflare bindings (optional)
+
+When you are ready to test the production Worker build locally (still no deploy):
 
 ```bash
 npm run preview
 ```
 
-This builds the app and runs it via Wrangler (default: [http://localhost:8788](http://localhost:8788)).
+This builds the app and runs it via Wrangler (default: [http://localhost:8788](http://localhost:8788)). A Cloudflare account is **not** required for this either — Wrangler uses local bindings. You only need to log in to Cloudflare (`npx wrangler login`) when you create remote D1 resources or deploy.
 
 ## Configuration
 
@@ -135,7 +140,9 @@ Keep `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, and `SESSION_SECRET` out of source
 
 Set `ADMIN_PATH` to any URL-safe slug (e.g. `atrium`, `desk-7x2k`). Middleware rewrites `/{ADMIN_PATH}/*` to the internal routes and returns 404 if someone tries the internal path directly.
 
-## Cloudflare deployment
+## Cloudflare deployment (when you are ready to go live)
+
+Skip this section until local testing is done. You do not need Cloudflare configured to develop locally.
 
 See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the full step-by-step guide.
 
